@@ -64,19 +64,23 @@ Use the header EN / JA button to switch languages. The quick-expression input st
 
 ## Usage
 
-1. Search by calculation name, engineering term, or unit, or choose a category from the left sidebar on desktop / the Find tab on mobile. On desktop, `Ctrl / ⌘ + K` or `/` focuses search.
+1. Search by calculation name, engineering term, or unit, or choose a category from the left sidebar on desktop / the Find tab on mobile. Separate terms with spaces, as in `torque rpm`, to match every term in any order. On desktop, `Ctrl / ⌘ + K` or `/` focuses search.
 2. Open a calculator and enter the required values. Results update immediately.
 3. Change units from the selectors beside inputs or results when necessary.
 4. Read the short **Assumption / note** under the results, then open **Formula & assumptions** when you need the full equation and scope.
 5. Star frequently used calculators to keep them in Favorites.
-6. Use **Copy conditions** when you want the inputs and results together.
-7. Use **Copy condition link** when you intentionally want to share the current values and units with someone else.
+6. Use **Share & save → Copy conditions** to copy inputs and results together. To copy a single result, use the button next to it.
+7. Use **Share & save → Copy condition link** when you intentionally want to share the current values and units with someone else.
 8. Open **Parameter sweep & graph** to vary one numeric input over a range and inspect the trend. The default range is ±20% around the current value, with other presets and manual entry available. Sampled values can be copied as CSV.
 9. Use the header display settings to change significant digits. Browser Back/Forward returns to prior categories and calculators.
 
+### Compare two conditions
+
+Open **Compare two conditions** and record the first set of inputs as A. Edit the inputs to see the current results as B. For the same output quantity, the app shows both results and B − A in the same unit. Reloading clears A; notes and share links don’t include it.
+
 ### Calculation notes
 
-Edit **Calculation note filename** below the copy actions, then choose **Download calculation note**. The visible `.txt` extension is added once and unsafe filename characters are removed. Your filename draft stays with that calculator until the page is closed/reloaded, including when units, language, or display precision change. Each download uses the current valid calculation and exactly the displayed results; sweep data and condition links are not included.
+Open **Share & save → Download calculation note**, edit the filename if needed, and choose **Save**. The visible `.txt` extension is added once and unsafe filename characters are removed. Your filename draft stays with that calculator until the page is closed/reloaded, including when units, language, or display precision change. Each download uses the current valid calculation and exactly the displayed results; sweep data and condition links are not included.
 
 “Download started” means the browser received the request, not that a file was saved. Your browser controls the destination and completion. A note contains your calculation values, so share it only with intended recipients. Filename drafts are not saved in local storage or condition-sharing links.
 

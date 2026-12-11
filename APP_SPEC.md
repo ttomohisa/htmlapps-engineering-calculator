@@ -19,7 +19,7 @@ A successful session is: search or browse → choose a calculation → enter val
 - 80 calculators across mechanical basics, rotation, bolts, shafts, beams, gears, springs, bearings, fluids, thermal, electrical, tolerances/fits, and units.
 - Common parameter sweeps for all registered calculators with numeric inputs/results: choose one input, ±10% / ±20% / ±50% / 0.5–2× / manual range, 11/21/51 samples, and one result to plot. The initial range is ±20% around the current input.
 - Native inline SVG graphs with unit-aware axes, current-condition marker, minimum/maximum/current summaries, and CSV copy.
-- Japanese/English search aliases and category browsing, with `Ctrl/Cmd + K` or `/` focus plus arrow-key/Enter result selection.
+- Japanese/English search aliases, order-independent matching of all space-separated terms, calculator-name ranking, and category browsing, with `Ctrl/Cmd + K` or `/` focus plus arrow-key/Enter result selection.
 - Favorites and recent calculators stored locally.
 - Per-calculator input persistence stored locally, with an explicit restoration notice on first open in a session and a one-click reset to defaults.
 - Unit-aware inputs and unit-selectable results.
@@ -57,6 +57,7 @@ A successful session is: search or browse → choose a calculation → enter val
 
 - No runtime network request, analytics, telemetry, account, or server-side storage.
 - Entered values, favorites, history, and language preference remain in browser storage.
+- A comparison baseline is kept in memory for the current tab and calculator only. It is not included in browser storage, exported notes, or share links.
 - Clipboard write and calculation-note file download occur only after a user action. Downloaded notes contain the current inputs and results; share the file only with intended recipients.
 - Filename drafts are session-only per calculator, survive redraw and calculator switching, and are not stored or included in condition links. The extension is always `.txt`; unsafe names are sanitized with a nonempty default.
 - Download feedback means initiation only. The browser controls completion and destination; temporary anchors and Blob URLs are released.
@@ -75,6 +76,8 @@ A successful session is: search or browse → choose a calculation → enter val
 
 ## 7. UX and accessibility
 
+- Leave each result’s copy button in place. Put the formula and assumptions under the results, before the collapsed Share & save and Compare two conditions sections. Only opening Download calculation note reveals the filename input.
+- Comparison uses the current inputs as B and a user-recorded snapshot as A. Show matching numeric results and B−A in the current output unit and precision. Clear the comparison display on invalid input or an incompatible solve target without discarding A; let users clear or replace A explicitly.
 - Display-precision option labels follow JA/EN without changing the selected value.
 - Native Help and Settings dialogs lock document scrolling while open. Help reserves its header/Close area and scrolls only its body at short heights; the existing Close/Escape/backdrop behavior and Settings layout are preserved.
 

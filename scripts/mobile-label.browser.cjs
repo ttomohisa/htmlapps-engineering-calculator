@@ -33,6 +33,63 @@ async function auditHeader(page, label) {
   }
 }
 
+async function auditWorkbench(page, width, label) {
+  const mobile = width <= 680;
+  if (mobile) await page.locator('[data-page="browsePage"]').click();
+  const search = page.locator(mobile ? '#mobileSearch' : '#desktopSearch');
+  const results = page.locator(mobile ? '#mobileSearchResults' : '#desktopSearchResults');
+  for (const q of ['トルク rpm', 'ＲＰＭ　トルク']) {
+    await search.fill(q);
+    assert.equal(await results.locator('[data-open]').first().getAttribute('data-open'), 'power-torque-rpm', label + ': bilingual ranked search');
+  }
+  await search.press('ArrowDown');
+  await search.press('Enter');
+  assert.equal(await page.locator('#field-target').inputValue(),'torque',label + ': keyboard result opens calculator');
+  assert.equal(await page.locator('[data-copy-result="torque"]').isVisible(),true);
+  assert.equal(await page.locator('#shareButton').isVisible(),false);
+  assert.equal(await page.locator('#noteFilename').isVisible(),false);
+  assert.equal(await page.locator('#compareCapture').isVisible(),false);
+  assert.ok(await page.locator('#formulaDetails').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#resultShare'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  await page.locator('#resultShare > summary').press('Enter');
+  assert.equal(await page.locator('#shareButton').isVisible(),true);
+  assert.equal(await page.locator('#noteFilename').isVisible(),false);
+  await page.locator('#noteSave > summary').click();
+  await page.locator('#noteFilename').fill('torque note');
+  const pending = page.waitForEvent('download');
+  await page.locator('#downloadNoteButton').click();
+  const download = await pending;
+  assert.equal(download.suggestedFilename(),'torque note.txt');
+  assert.match(fs.readFileSync(await download.path(),'utf8'),/4\.7746 N·m/);
+  await page.locator('#resultShare > summary').click();
+
+  await page.locator('#compareBox > summary').click();
+  await page.locator('#compareCapture').click();
+  await page.locator('#field-rpm').fill('1800');
+  const table=page.locator('.compare-table');
+  assert.match(await table.innerText(),/4\.7746 N·m[\s\S]*3\.9789 N·m[\s\S]*−0\.795775 N·m/);
+  assert.ok(await table.evaluate(e=>e.scrollWidth<=e.clientWidth+1), label+': comparison fits');
+  await page.locator('[data-result-unit="torque"]').selectOption('Nmm');
+  assert.match(await table.innerText(),/4,770 N·mm[\s\S]*3,980 N·mm[\s\S]*−795\.77 N·mm/);
+  await page.locator('#compareInputs > summary').click();
+  assert.match(await page.locator('#compareInputs').innerText(),/1500 rpm[\s\S]*1800 rpm/);
+  await page.locator('#field-rpm').fill('');
+  assert.equal(await table.count(),0,label+': no stale difference on invalid input');
+  assert.equal(await page.locator('#compareCapture').isDisabled(),true);
+  assert.equal(await page.locator('#resultShare').isVisible(),false);
+  await page.locator('#field-rpm').fill('1800');
+  assert.equal(await table.isVisible(),true);
+  await page.locator('#field-target').selectOption('power');
+  assert.equal(await page.locator('#compareBox').getAttribute('open'),'');
+  assert.equal(await table.count(),0,label+': incompatible outputs not compared');
+  await page.locator('#field-target').selectOption('torque');
+  assert.equal(await table.isVisible(),true);
+  await table.evaluate(el=>el.scrollIntoView({block:'center'}));
+  await page.screenshot({path:path.join(evidence,'comparison-'+label+'.png')});
+  await page.locator('#compareClear').click();
+  assert.equal(await table.count(),0);
+  assert.equal(await page.locator('#compareCapture').isVisible(),true);
+}
+
 async function main() {
   fs.mkdirSync(evidence, { recursive: true });
   const browser = await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? {executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH} : {});
@@ -94,6 +151,7 @@ async function main() {
         assert.ok(close && close.y>=0 && close.y+close.height<=height);
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#helpDialog').isVisible(),false);
+        if ([320,1360].includes(width)) await auditWorkbench(page,width,label);
         assert.deepEqual(errors,[],label+': runtime errors');
         assert.deepEqual(requests,[],label+': external requests');
         console.log('PASS '+label);

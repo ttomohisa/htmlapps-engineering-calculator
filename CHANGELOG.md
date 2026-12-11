@@ -8,6 +8,10 @@
 
 ## Unreleased
 
+- Put formulas and assumptions directly below results. Group sharing and text export in a collapsed section, with filename entry shown only when saving a note.
+- Match multiple search terms in any order and prioritize matches in calculation names.
+- Add an optional same-calculator comparison with a tab-local baseline, the current result and the difference in one unit.
+
 - Shorten bilingual Help to the basic steps and key cautions, match the app information icon to Large Print Tiler, and let the app name wrap in narrow smartphone headers.
 
 - Remove the header version and the visible hero heading. Put app information and the offline MIT license at the end of Help, align the desktop footer, and hide the mobile local-processing badge.
