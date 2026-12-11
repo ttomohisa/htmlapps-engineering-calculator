@@ -10,6 +10,8 @@ A privacy-focused, single-HTML engineering calculator for common mechanical desi
 
 Help and Settings keep background scrolling locked while open. Help keeps its heading and Close button visible while its body scrolls. Use Close, Escape, or the backdrop to dismiss.
 
+Find the app version, license, and UTC build time under **How to use & notes → About this app**. The desktop footer shows the version, license, and GitHub link.
+
 ## 🚀 Live demo
 
 ### [Open Engineering Calculator on GitHub Pages](https://ttomohisa.github.io/htmlapps-engineering-calculator/)

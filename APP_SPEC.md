@@ -130,6 +130,8 @@ Current stable Chromium, Firefox, and Safari on desktop and smartphone. Direct `
 
 v1.0.0 is the first public release. It consolidates the staged pre-release development work into one release: the 80-calculator registry, material/section/fit/bolt helpers, gear/spring/bearing/fluid/thermal expansions, parameter sweeps and SVG graphs, plus the final usability and safety polish.
 
-- Equivalent English local-processing labels use “Fully local processing”; existing mobile build-info behavior is preserved.
+- At 680 px and below, hide the local-processing badge without changing how calculations run. On desktop the English label is “Fully local processing”.
 
-- Hide the informational page footer at the existing 680px smartphone breakpoint, while keeping functional navigation unchanged.
+- The desktop footer displays the version, MIT License, and GitHub link. Hide it at 680 px and below without changing navigation.
+- Show a short introduction instead of a visible hero heading. The app name remains the accessible main heading.
+- Omit the version from the header. The final Help disclosure, About this app, shows the version, MIT license, UTC build time, and full offline license text at every screen width.

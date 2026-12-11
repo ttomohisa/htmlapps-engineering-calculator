@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Remove the header version and the visible hero heading. Put app information and the offline MIT license at the end of Help, align the desktop footer, and hide the mobile local-processing badge.
+
 - Hide the informational footer at the existing 680px smartphone breakpoint; retain mobile navigation.
 
 - Standardize the equivalent English local-processing label without changing application behavior or existing responsive Help layout.

@@ -39,3 +39,13 @@ test('Help allocates scroll to its body while the header stays fixed', () => {
 test('informational footer hides at existing smartphone breakpoint',()=>{
   assert.match(css,/@media\(max-width:680px\)\{footer\{display:none\}/);
 });
+
+test('version is outside the header and Help metadata is an expandable section',()=>{
+  const header=html.match(/<header[\s\S]*?<\/header>/)[0];
+  assert.doesNotMatch(header,/versionBadge|version-badge/);
+  assert.match(html,/<h1 class="sr-only">Engineering Calculator<\/h1>/);
+  assert.match(html,/<details class="about-app" id="buildInfoDetails">/);
+  assert.match(html,/<details class="license-details">/);
+  assert.match(html,/<footer>[\s\S]*?id="footerVersion"[\s\S]*?MIT License[\s\S]*?href="https:\/\/github\.com\/ttomohisa\/htmlapps-engineering-calculator"/);
+  assert.match(css,/@media\(max-width:680px\)\{\.page-intro \.local-badge\{display:none\}/);
+});

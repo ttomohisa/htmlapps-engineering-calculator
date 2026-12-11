@@ -10,6 +10,8 @@
 
 ヘルプ・表示設定を開いている間は背景のスクロールを止めます。ヘルプは見出しと閉じるボタンを残して本文だけスクロールでき、閉じる・Esc・背景クリックで閉じられます。
 
+バージョン・ライセンス・生成日時（UTC）は「使い方と注意事項」の末尾にある「アプリ情報」で確認できます。PCのフッターにはバージョン、ライセンス、GitHubへのリンクを表示します。
+
 ## 🚀 デモ
 
 ### [GitHub Pages で Engineering Calculator を開く](https://ttomohisa.github.io/htmlapps-engineering-calculator/)
