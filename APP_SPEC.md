@@ -3,7 +3,7 @@
 ## 1. Product identity
 
 - **Name:** Engineering Calculator
-- **Version:** 1.0.5
+- **Version:** 1.0.6
 - **Purpose:** Mechanical design and manufacturing calculations that are too small to justify opening a spreadsheet, gathered into one fast local browser workbench.
 - **Primary users:** Mechanical designers, manufacturing engineers, technicians, students, researchers, and anyone doing quick engineering checks.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -58,6 +58,7 @@ A successful session is: search or browse → choose a calculation → enter val
 - No runtime network request, analytics, telemetry, account, or server-side storage.
 - Entered values, favorites, history, and language preference remain in browser storage.
 - A comparison baseline is kept in memory for the current tab and calculator only. It is not included in browser storage, exported notes, or share links.
+- Condition links copied from a local HTML file point to the public GitHub Pages app, not the sender’s file path. Inputs and units stay in the URL fragment; the recipient needs access to the web app.
 - Clipboard write and calculation-note file download occur only after a user action. Downloaded notes contain the current inputs and results; share the file only with intended recipients.
 - Filename drafts are session-only per calculator, survive redraw and calculator switching, and are not stored or included in condition links. The extension is always `.txt`; unsafe names are sanitized with a nonempty default.
 - Download feedback means initiation only. The browser controls completion and destination; temporary anchors and Blob URLs are released.
@@ -119,7 +120,7 @@ Current stable Chromium, Firefox, and Safari on desktop and smartphone. Direct `
 - Saved blank RPM → reload → 60 RPM with 1 kW restores torque (159.15494309189535 N·m), copy/share, and sweep actions. 1000 W yields the same result.
 - Every calculator can render, accept inputs, validate, calculate, and show a formula without a JavaScript exception.
 - Favorites, recent history, language, and per-calculator values survive reload when localStorage is available.
-- Search works with Japanese and English aliases, `Ctrl/Cmd + K`, `/`, arrow-key result selection, and Enter.
+- Search works with Japanese and English aliases, `Ctrl/Cmd + K`, `/`, arrow-key result selection, and Enter. IME composition confirmation must not select a result. Enter and arrow keys must not activate a search popup dismissed with Escape.
 - Mobile navigation has exactly three concise destinations and only one active mobile page at a time.
 - Saved input restoration is visibly disclosed on first calculator open per page session when prior local state exists.
 - H7/g6 helper values and M3–M24 bolt presets match their documented reference checks.

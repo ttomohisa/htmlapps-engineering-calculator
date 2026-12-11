@@ -42,6 +42,18 @@ async function auditWorkbench(page, width, label) {
     await search.fill(q);
     assert.equal(await results.locator('[data-open]').first().getAttribute('data-open'), 'power-torque-rpm', label + ': bilingual ranked search');
   }
+  await search.fill('温度換算');
+  const routeBefore = new URL(page.url()).hash;
+  assert.notEqual(routeBefore, '#calc=convert-temperature');
+  assert.equal(await results.locator('[data-open]').first().isVisible(), true);
+  for (const composing of [{isComposing: true}, {keyCode: 229}]) {
+    await search.evaluate((el, options) => el.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', bubbles:true, cancelable:true, ...options})), composing);
+    assert.equal(new URL(page.url()).hash, routeBefore, label + ': IME confirmation does not navigate');
+  }
+  await search.press('Escape');
+  await search.press('Enter');
+  assert.equal(new URL(page.url()).hash, routeBefore, label + ': Enter cannot activate dismissed results');
+  await search.fill('rpm torque');
   await search.press('ArrowDown');
   await search.press('Enter');
   assert.equal(await page.locator('#field-target').inputValue(),'torque',label + ': keyboard result opens calculator');

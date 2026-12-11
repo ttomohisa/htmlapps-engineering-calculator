@@ -76,3 +76,19 @@ test('comparison never enters saved, shared, or reloaded calculation data', () =
   reloaded.open(calc.id);
   assert.equal(reloaded.node('#compareClear').hidden,true);
 });
+
+test('condition links from local HTML use the public app URL without disclosing local paths', () => {
+  for (const [href, expected] of [
+    ['file:///tmp/private/folder/engineering-calculator.html', 'https://ttomohisa.github.io/htmlapps-engineering-calculator/'],
+    ['https://preview.example.test/app/?revision=2#home', 'https://preview.example.test/app/?revision=2'],
+  ]) {
+    const h = harness(new Map(), 'en', {href});
+    const {calc,state} = h.open('power-torque-rpm',{rpm:'1350'});
+    h.node('#shareButton').click();
+    const url = new URL(h.copied[0]);
+    const data = JSON.parse(Buffer.from(url.hash.slice('#share='.length), 'base64url').toString('utf8'));
+    assert.deepEqual(data, JSON.parse(JSON.stringify(h.app.sharePayload(calc,state))));
+    url.hash = '';
+    assert.equal(url.href, expected);
+  }
+});

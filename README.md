@@ -48,7 +48,7 @@ Just [open the demo](https://ttomohisa.github.io/htmlapps-engineering-calculator
 
 ### Use the standalone HTML
 
-1. Download [`dist/index.html`](https://github.com/ttomohisa/htmlapps-engineering-calculator/blob/main/dist/index.html).
+1. Download the readable or self-extracting HTML from [GitHub Releases](https://github.com/ttomohisa/htmlapps-engineering-calculator/releases/latest).
 2. Open it directly in a current browser.
 3. Search for a calculation or choose a category and start entering values.
 
@@ -70,7 +70,7 @@ Use the header EN / JA button to switch languages. The quick-expression input st
 4. Read the short **Assumption / note** under the results, then open **Formula & assumptions** when you need the full equation and scope.
 5. Star frequently used calculators to keep them in Favorites.
 6. Use **Share & save → Copy conditions** to copy inputs and results together. To copy a single result, use the button next to it.
-7. Use **Share & save → Copy condition link** when you intentionally want to share the current values and units with someone else.
+7. Use **Share & save → Copy condition link** to share the current values and units. When you copy from a downloaded HTML file, the link opens the GitHub Pages app.
 8. Open **Parameter sweep & graph** to vary one numeric input over a range and inspect the trend. The default range is ±20% around the current value, with other presets and manual entry available. Sampled values can be copied as CSV.
 9. Use the header display settings to change significant digits. Browser Back/Forward returns to prior categories and calculators.
 
@@ -145,7 +145,7 @@ The generated HTML includes a Content Security Policy with `connect-src 'none'`.
 - No analytics or telemetry is included.
 - A condition-sharing link is created only when you explicitly request it. Its URL fragment contains the current values and units, so anyone receiving that link can inspect those conditions.
 
-The GitHub Pages version requires the initial HTML request. For use with the network disconnected, open `dist/index.html` locally.
+The GitHub Pages version requires the initial HTML request. To use the app offline, open an HTML file saved from GitHub Releases.
 
 ## Limitations
 
