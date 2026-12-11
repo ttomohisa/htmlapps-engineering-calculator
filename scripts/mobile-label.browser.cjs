@@ -10,6 +10,17 @@ async function auditHeader(page, label) {
   assert.equal(await page.locator('header #versionBadge').count(), 0, label + ': no header version');
   assert.equal(await page.locator('h1').textContent(), 'Engineering Calculator', label + ': accessible page title');
   assert.equal(await page.locator('h1').evaluate(el=>el.getBoundingClientRect().width),1,label+': no visible hero title');
+  const brand = page.locator('#brandName');
+  assert.equal(await brand.innerText(), 'Engineering Calculator');
+  assert.ok(await brand.evaluate(el => {
+    const box = el.getBoundingClientRect(), header = el.closest('.header-inner').getBoundingClientRect();
+    const actions = el.closest('.header-inner').querySelector('.header-actions').getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const lines = [...range.getClientRects()].filter(r => r.width > 0);
+    return lines.length > 0 && lines.every(r => r.left >= box.left - 1 && r.right <= Math.min(box.right, actions.left) + 1 &&
+      r.top >= box.top - 1 && r.bottom <= box.bottom + 1 && r.top > header.top && r.bottom < header.bottom);
+  }), label + ': all header title glyphs fit without clipping or overlapping controls');
   const help = page.locator('#helpButton svg');
   assert.equal(await help.isVisible(), true, label + ': Help icon visible');
   assert.ok(await help.evaluate(svg => {
@@ -57,12 +68,19 @@ async function main() {
         await page.locator('#helpButton').click();
         const visibleHelpText = await page.locator('#helpDialog').innerText();
         assert.doesNotMatch(visibleHelpText, /(?:EN\s*\/\s*JA|JA\s*[\/／]\s*EN|ヘッダーのEN|Use EN in the header)/, label + ': redundant language instructions removed');
-        assert.match(visibleHelpText, language === 'ja' ? /簡易計算.*入力.*残り/ : /quick-expression input.*error message/i, label + ': useful adjacent Help guidance retained');
+        assert.match(visibleHelpText, language === 'ja' ? /計算式・前提を見る/ : /Show formula & assumptions/, label + ': calculation assumptions remain discoverable');
+        assert.match(visibleHelpText, language === 'ja' ? /共有リンクには入力値と単位/ : /Shared links include your values and units/, label + ': sharing risk is visible');
+        const mobileHint = page.locator('#helpBody .help-mobile-hint');
+        assert.equal(await mobileHint.isVisible(), width <= 680, label + ': mobile help points to Find');
+        const instructions = await page.locator('#helpBody').evaluate(el => [...el.children].filter(n => n.tagName !== 'DETAILS').map(n => n.innerText).join(' ').replace(/\s+/g, ' ').trim());
+        assert.ok(language === 'ja' ? instructions.length < 280 : instructions.split(' ').length < 115, label + ': concise help');
+        if ([1360, 320, 390].includes(width)) await page.screenshot({path:path.join(evidence,'help-'+label+'.png')});
 
         const info=page.locator('#helpBody > details#buildInfoDetails:last-child');
         const summary=info.locator(':scope > summary');
         assert.equal(await summary.innerText(),language==='ja'?'アプリ情報':'About this app');
         assert.equal(await info.getAttribute('open'),null);
+        assert.deepEqual(await summary.locator('.about-icon').evaluate(svg => [...svg.children].map(el => el.localName)), ['circle','path','circle']);
         await summary.scrollIntoViewIfNeeded();
         await summary.press('Enter');
         assert.equal(await page.locator('#helpDialog').isVisible(),true,label+': keyboard disclosure keeps Help open');

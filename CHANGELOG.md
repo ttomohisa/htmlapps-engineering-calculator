@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Shorten bilingual Help to the basic steps and key cautions, match the app information icon to Large Print Tiler, and let the app name wrap in narrow smartphone headers.
+
 - Remove the header version and the visible hero heading. Put app information and the offline MIT license at the end of Help, align the desktop footer, and hide the mobile local-processing badge.
 
 - Hide the informational footer at the existing 680px smartphone breakpoint; retain mobile navigation.

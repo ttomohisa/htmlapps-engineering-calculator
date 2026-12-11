@@ -124,7 +124,8 @@ Current stable Chromium, Firefox, and Safari on desktop and smartphone. Direct `
 - Blank/non-finite/overflow states and detached old download actions produce no file; correction restores the download without replacing the active numeric input. Repeat downloads use the current state.
 - Edited Unicode filenames survive redraw, settings changes, and calculator switching, normalize repeated `.txt` suffixes, and never leak into persisted/share state. Failed download initiation cleans temporary resources and remains retryable.
 - Modern clipboard success, denied/absent API, fallback success/false/throw, and every copy action report the correct outcome without leaked nodes or unhandled rejections.
-- Help content describes the actual engineering workflow, privacy boundary, and calculation limitations.
+- Keep Help to three basic steps, with the Find tab on phones and search/categories on desktop. Retain the short design and condition-link cautions and the local-processing explanation. Use the same circular information icon as Large Print Tiler in the final disclosure (not the header Help button).
+- The smartphone header may wrap the app name without clipping letters or overlapping the header controls.
 
 ## 11. Initial release milestone
 
