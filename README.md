@@ -10,6 +10,8 @@ A privacy-focused, single-HTML engineering calculator for common mechanical desi
 
 Help and Settings keep background scrolling locked while open. Help keeps its heading and Close button visible while its body scrolls. Use Close, Escape, or the backdrop to dismiss.
 
+Find the app version, license, and UTC build time under **How to use & notes → About this app**. The desktop footer shows the version, license, and GitHub link.
+
 ## 🚀 Live demo
 
 ### [Open Engineering Calculator on GitHub Pages](https://ttomohisa.github.io/htmlapps-engineering-calculator/)
@@ -46,7 +48,7 @@ Just [open the demo](https://ttomohisa.github.io/htmlapps-engineering-calculator
 
 ### Use the standalone HTML
 
-1. Download [`dist/index.html`](https://github.com/ttomohisa/htmlapps-engineering-calculator/blob/main/dist/index.html).
+1. Download the readable or self-extracting HTML from [GitHub Releases](https://github.com/ttomohisa/htmlapps-engineering-calculator/releases/latest).
 2. Open it directly in a current browser.
 3. Search for a calculation or choose a category and start entering values.
 
@@ -62,19 +64,23 @@ Use the header EN / JA button to switch languages. The quick-expression input st
 
 ## Usage
 
-1. Search by calculation name, engineering term, or unit, or choose a category from the left sidebar on desktop / the Find tab on mobile. On desktop, `Ctrl / ⌘ + K` or `/` focuses search.
+1. Search by calculation name, engineering term, or unit, or choose a category from the left sidebar on desktop / the Find tab on mobile. Separate terms with spaces, as in `torque rpm`, to match every term in any order. On desktop, `Ctrl / ⌘ + K` or `/` focuses search.
 2. Open a calculator and enter the required values. Results update immediately.
 3. Change units from the selectors beside inputs or results when necessary.
 4. Read the short **Assumption / note** under the results, then open **Formula & assumptions** when you need the full equation and scope.
 5. Star frequently used calculators to keep them in Favorites.
-6. Use **Copy conditions** when you want the inputs and results together.
-7. Use **Copy condition link** when you intentionally want to share the current values and units with someone else.
+6. Use **Share & save → Copy conditions** to copy inputs and results together. To copy a single result, use the button next to it.
+7. Use **Share & save → Copy condition link** to share the current values and units. When you copy from a downloaded HTML file, the link opens the GitHub Pages app.
 8. Open **Parameter sweep & graph** to vary one numeric input over a range and inspect the trend. The default range is ±20% around the current value, with other presets and manual entry available. Sampled values can be copied as CSV.
 9. Use the header display settings to change significant digits. Browser Back/Forward returns to prior categories and calculators.
 
+### Compare two conditions
+
+Open **Compare two conditions** and record the first set of inputs as A. Edit the inputs to see the current results as B. For the same output quantity, the app shows both results and B − A in the same unit. Reloading clears A; notes and share links don’t include it.
+
 ### Calculation notes
 
-Edit **Calculation note filename** below the copy actions, then choose **Download calculation note**. The visible `.txt` extension is added once and unsafe filename characters are removed. Your filename draft stays with that calculator until the page is closed/reloaded, including when units, language, or display precision change. Each download uses the current valid calculation and exactly the displayed results; sweep data and condition links are not included.
+Open **Share & save → Download calculation note**, edit the filename if needed, and choose **Save**. The visible `.txt` extension is added once and unsafe filename characters are removed. Your filename draft stays with that calculator until the page is closed/reloaded, including when units, language, or display precision change. Each download uses the current valid calculation and exactly the displayed results; sweep data and condition links are not included.
 
 “Download started” means the browser received the request, not that a file was saved. Your browser controls the destination and completion. A note contains your calculation values, so share it only with intended recipients. Filename drafts are not saved in local storage or condition-sharing links.
 
@@ -139,7 +145,7 @@ The generated HTML includes a Content Security Policy with `connect-src 'none'`.
 - No analytics or telemetry is included.
 - A condition-sharing link is created only when you explicitly request it. Its URL fragment contains the current values and units, so anyone receiving that link can inspect those conditions.
 
-The GitHub Pages version requires the initial HTML request. For use with the network disconnected, open `dist/index.html` locally.
+The GitHub Pages version requires the initial HTML request. To use the app offline, open an HTML file saved from GitHub Releases.
 
 ## Limitations
 

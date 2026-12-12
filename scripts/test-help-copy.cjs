@@ -15,4 +15,17 @@ const excluded = [
 for (const text of excluded) {
   assert.equal(html.includes(text), false, `User-facing help must exclude obsolete audit/implementation copy: ${text}`);
 }
+const help = html.match(/function renderHelp\(\)\{([\s\S]*?)\n  function buildInfoHtml/)[1];
+const aboutIcon = html.match(/<svg class="about-icon"[^>]*>([\s\S]*?)<\/svg>/)[1];
+assert.equal(aboutIcon, '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/>', 'App info uses the Large Print Tiler icon');
+const languages = [...help.matchAll(/(ja|en):\s*`([^`]+)`/g)];
+assert.deepEqual(languages.map(([, locale]) => locale), ['ja', 'en']);
+for (const [, locale, copy] of languages) {
+  const text = copy.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.ok(locale === 'ja' ? text.length < 280 : text.split(' ').length < 115, 'Quick-start help stays short');
+}
+assert.match(help, /<h3>使い方<\/h3>/);
+assert.match(help, /<h3>How to use<\/h3>/);
+assert.match(help, /入力値と単位/);
+assert.match(help, /values and units/);
 console.log('User-facing help copy regression passed.');

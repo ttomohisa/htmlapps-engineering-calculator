@@ -3,7 +3,7 @@
 ## 1. Product identity
 
 - **Name:** Engineering Calculator
-- **Version:** 1.0.5
+- **Version:** 1.0.6
 - **Purpose:** Mechanical design and manufacturing calculations that are too small to justify opening a spreadsheet, gathered into one fast local browser workbench.
 - **Primary users:** Mechanical designers, manufacturing engineers, technicians, students, researchers, and anyone doing quick engineering checks.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -19,7 +19,7 @@ A successful session is: search or browse → choose a calculation → enter val
 - 80 calculators across mechanical basics, rotation, bolts, shafts, beams, gears, springs, bearings, fluids, thermal, electrical, tolerances/fits, and units.
 - Common parameter sweeps for all registered calculators with numeric inputs/results: choose one input, ±10% / ±20% / ±50% / 0.5–2× / manual range, 11/21/51 samples, and one result to plot. The initial range is ±20% around the current input.
 - Native inline SVG graphs with unit-aware axes, current-condition marker, minimum/maximum/current summaries, and CSV copy.
-- Japanese/English search aliases and category browsing, with `Ctrl/Cmd + K` or `/` focus plus arrow-key/Enter result selection.
+- Japanese/English search aliases, order-independent matching of all space-separated terms, calculator-name ranking, and category browsing, with `Ctrl/Cmd + K` or `/` focus plus arrow-key/Enter result selection.
 - Favorites and recent calculators stored locally.
 - Per-calculator input persistence stored locally, with an explicit restoration notice on first open in a session and a one-click reset to defaults.
 - Unit-aware inputs and unit-selectable results.
@@ -57,6 +57,8 @@ A successful session is: search or browse → choose a calculation → enter val
 
 - No runtime network request, analytics, telemetry, account, or server-side storage.
 - Entered values, favorites, history, and language preference remain in browser storage.
+- A comparison baseline is kept in memory for the current tab and calculator only. It is not included in browser storage, exported notes, or share links.
+- Condition links copied from a local HTML file point to the public GitHub Pages app, not the sender’s file path. Inputs and units stay in the URL fragment; the recipient needs access to the web app.
 - Clipboard write and calculation-note file download occur only after a user action. Downloaded notes contain the current inputs and results; share the file only with intended recipients.
 - Filename drafts are session-only per calculator, survive redraw and calculator switching, and are not stored or included in condition links. The extension is always `.txt`; unsafe names are sanitized with a nonempty default.
 - Download feedback means initiation only. The browser controls completion and destination; temporary anchors and Blob URLs are released.
@@ -75,6 +77,8 @@ A successful session is: search or browse → choose a calculation → enter val
 
 ## 7. UX and accessibility
 
+- Leave each result’s copy button in place. Put the formula and assumptions under the results, before the collapsed Share & save and Compare two conditions sections. Only opening Download calculation note reveals the filename input.
+- Comparison uses the current inputs as B and a user-recorded snapshot as A. Show matching numeric results and B−A in the current output unit and precision. Clear the comparison display on invalid input or an incompatible solve target without discarding A; let users clear or replace A explicitly.
 - Display-precision option labels follow JA/EN without changing the selected value.
 - Native Help and Settings dialogs lock document scrolling while open. Help reserves its header/Close area and scrolls only its body at short heights; the existing Close/Escape/backdrop behavior and Settings layout are preserved.
 
@@ -116,7 +120,7 @@ Current stable Chromium, Firefox, and Safari on desktop and smartphone. Direct `
 - Saved blank RPM → reload → 60 RPM with 1 kW restores torque (159.15494309189535 N·m), copy/share, and sweep actions. 1000 W yields the same result.
 - Every calculator can render, accept inputs, validate, calculate, and show a formula without a JavaScript exception.
 - Favorites, recent history, language, and per-calculator values survive reload when localStorage is available.
-- Search works with Japanese and English aliases, `Ctrl/Cmd + K`, `/`, arrow-key result selection, and Enter.
+- Search works with Japanese and English aliases, `Ctrl/Cmd + K`, `/`, arrow-key result selection, and Enter. IME composition confirmation must not select a result. Enter and arrow keys must not activate a search popup dismissed with Escape.
 - Mobile navigation has exactly three concise destinations and only one active mobile page at a time.
 - Saved input restoration is visibly disclosed on first calculator open per page session when prior local state exists.
 - H7/g6 helper values and M3–M24 bolt presets match their documented reference checks.
@@ -124,12 +128,15 @@ Current stable Chromium, Firefox, and Safari on desktop and smartphone. Direct `
 - Blank/non-finite/overflow states and detached old download actions produce no file; correction restores the download without replacing the active numeric input. Repeat downloads use the current state.
 - Edited Unicode filenames survive redraw, settings changes, and calculator switching, normalize repeated `.txt` suffixes, and never leak into persisted/share state. Failed download initiation cleans temporary resources and remains retryable.
 - Modern clipboard success, denied/absent API, fallback success/false/throw, and every copy action report the correct outcome without leaked nodes or unhandled rejections.
-- Help content describes the actual engineering workflow, privacy boundary, and calculation limitations.
+- Keep Help to three basic steps, with the Find tab on phones and search/categories on desktop. Retain the short design and condition-link cautions and the local-processing explanation. Use the same circular information icon as Large Print Tiler in the final disclosure (not the header Help button).
+- The smartphone header may wrap the app name without clipping letters or overlapping the header controls.
 
 ## 11. Initial release milestone
 
 v1.0.0 is the first public release. It consolidates the staged pre-release development work into one release: the 80-calculator registry, material/section/fit/bolt helpers, gear/spring/bearing/fluid/thermal expansions, parameter sweeps and SVG graphs, plus the final usability and safety polish.
 
-- Equivalent English local-processing labels use “Fully local processing”; existing mobile build-info behavior is preserved.
+- At 680 px and below, hide the local-processing badge without changing how calculations run. On desktop the English label is “Fully local processing”.
 
-- Hide the informational page footer at the existing 680px smartphone breakpoint, while keeping functional navigation unchanged.
+- The desktop footer displays the version, MIT License, and GitHub link. Hide it at 680 px and below without changing navigation.
+- Show a short introduction instead of a visible hero heading. The app name remains the accessible main heading.
+- Omit the version from the header. The final Help disclosure, About this app, shows the version, MIT license, UTC build time, and full offline license text at every screen width.

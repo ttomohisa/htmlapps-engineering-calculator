@@ -22,7 +22,7 @@ test('all 80 calculators include each displayed result, active input and full lo
 test('download reflects current precision, language and output units without losing edited name',async()=>{
   const h=harness();const {calc}=h.open('power-torque-rpm',{power:'1',rpm:'60'});h.input('#noteFilename','my torque');
   for(const precision of ['auto','3','4','6']){h.app.setPrecision(precision);h.app.renderWorkbench(calc);const unit=h.node('[data-result-unit="torque"]');assert.ok(unit);unit.value='Nmm';unit.emit('change');const {text}=await note(h);assert.ok(text.includes(h.node('[data-result-value="torque"]').textContent));assert.match(text,new RegExp('Significant digits: '+(precision==='auto'?'Auto':precision)));assert.equal(h.node('#noteFilename').value,'my torque')}
-  h.app.setLanguage('ja');h.app.renderWorkbench(calc);const {text}=await note(h);assert.match(text,/有効数字: 6/);assert.ok(text.includes(calc.ja));assert.equal(h.node('#noteFilename').value,'my torque');assert.equal(h.node('#downloadNoteButton').textContent,'計算メモを保存');
+  h.app.setLanguage('ja');h.app.renderWorkbench(calc);const {text}=await note(h);assert.match(text,/有効数字: 6/);assert.ok(text.includes(calc.ja));assert.equal(h.node('#noteFilename').value,'my torque');assert.equal(h.node('#downloadNoteButton').textContent,'保存');assert.match(h.node('#noteSave').textContent,/計算メモを保存/);
 });
 
 test('solve-target inputs are excluded; selected options use their visible labels',async()=>{

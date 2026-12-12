@@ -1,16 +1,26 @@
 # Changelog
 
-## 1.0.5 - 2026-10-27
+## 1.0.6
 
-- Keep the header version badge visible at narrow widths by truncating only the app title.
-- Remove redundant language-switching instructions from Japanese and English Help. Preserve the adjacent state-retention, accessibility, and dialog guidance where present.
+- Keep search open during Japanese text conversion; dismissed search results no longer respond to Enter.
+- Copy a public web link from the offline app instead of a local file path.
+- Correct the standalone download links and add a checked GitHub Release build on main when the version changes.
+- Put formulas and assumptions directly below results. Group sharing and text export in a collapsed section, with filename entry shown only when saving a note.
+- Match multiple search terms in any order and prioritize matches in calculation names.
+- Add an optional same-calculator comparison with a tab-local baseline, the current result and the difference in one unit.
 
+- Shorten bilingual Help to the basic steps and key cautions, match the app information icon to Large Print Tiler, and let the app name wrap in narrow smartphone headers.
 
-## Unreleased
+- Remove the header version and the visible hero heading. Put app information and the offline MIT license at the end of Help, align the desktop footer, and hide the mobile local-processing badge.
 
 - Hide the informational footer at the existing 680px smartphone breakpoint; retain mobile navigation.
 
 - Standardize the equivalent English local-processing label without changing application behavior or existing responsive Help layout.
+
+## 1.0.5 - 2026-10-27
+
+- Keep the header version badge visible at narrow widths by truncating only the app title.
+- Remove redundant language-switching instructions from Japanese and English Help. Preserve the adjacent state-retention, accessibility, and dialog guidance where present.
 
 ## 1.0.4 - 2026-10-11
 
@@ -33,17 +43,6 @@
 - Standardize the header language targets to EN / JA with localized target-language tooltips and accessible labels.
 - Refresh quick-expression errors when switching language without changing the entered expression.
 
-## Unreleased
-
-- Add a user-named UTF-8 calculation-note download with current inputs, displayed results/precision, full localized formula/assumptions, and engineering caution; prevent invalid or detached stale exports and release temporary download resources.
-- Fix thrown clipboard fallback failures so every copy action reports failure, removes its temporary textarea, preserves current focus, and can be retried.
-- Exercise note downloads and clipboard recovery against source, readable, and restored self-extract runtimes without changing the 80 calculators or their numerical behavior.
-
-- Reject blank numeric inputs instead of silently calculating with zero; preserve explicit zero/negative values permitted by each formula.
-- Restore copy/share and sweep controls after correcting invalid saved inputs without replacing the active numeric field; suppress non-finite and stale results/exports.
-- Preserve manual sweep edits through validation and reload, with a visible error and no graph/CSV for blank or equal bounds.
-- Add dependency-free regressions across all 80 calculators and run them against source and generated HTML in the repository check.
-
 ## 1.0.0
 
 Initial public release.
@@ -58,3 +57,14 @@ Initial public release.
 - Added standalone readable and self-extracting single-HTML builds with zero third-party runtime dependencies and `connect-src 'none'`.
 - Added release documentation for formulas, limitations, privacy, architecture, GitHub Pages deployment, and contribution/security guidance.
 - Fixed repository validation so it checks Engineering Calculator behavior instead of requiring the base template's unused text-output filename field.
+
+## Historical fixes (through 1.0.5)
+
+- Add a user-named UTF-8 calculation-note download with current inputs, displayed results/precision, full localized formula/assumptions, and engineering caution; prevent invalid or detached stale exports and release temporary download resources.
+- Fix thrown clipboard fallback failures so every copy action reports failure, removes its temporary textarea, preserves current focus, and can be retried.
+- Exercise note downloads and clipboard recovery against source, readable, and restored self-extract runtimes without changing the 80 calculators or their numerical behavior.
+
+- Reject blank numeric inputs instead of silently calculating with zero; preserve explicit zero/negative values permitted by each formula.
+- Restore copy/share and sweep controls after correcting invalid saved inputs without replacing the active numeric field; suppress non-finite and stale results/exports.
+- Preserve manual sweep edits through validation and reload, with a visible error and no graph/CSV for blank or equal bounds.
+- Add dependency-free regressions across all 80 calculators and run them against source and generated HTML in the repository check.
