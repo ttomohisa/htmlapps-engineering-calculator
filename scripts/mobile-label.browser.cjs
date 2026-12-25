@@ -121,17 +121,17 @@ async function main() {
         const badge=page.locator('#brandMeta');
         assert.equal(await badge.innerText(),language==='ja'?'単一HTML・完全ローカル処理・技術計算':'Single HTML · Fully local processing · Engineering tools');
         assert.equal(await badge.isVisible(), width > 680, label+': preserve existing mobile badge hiding');
-        if(width > 680) assert.ok(await badge.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left>=p.left&&r.right<=p.right+1;}), label+': badge not clipped');
+        if (await badge.isVisible()) assert.ok(await badge.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left>=p.left&&r.right<=p.right+1;}), label+': badge not clipped');
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');
         assert.equal(await page.locator('#heroLead').innerText(), language==='ja'?'トルクやたわみなど、設計・製造で使う計算ができます。':'Calculate torque, beam deflection, and more.');
-        assert.equal(await page.locator('.page-intro .local-badge').isVisible(),width > 680,label+': mobile local-processing badge hidden');
+        assert.equal(await page.locator('.page-intro .local-badge').isVisible(),width > 820,label+': mobile local-processing badge hidden');
         assert.equal(await page.locator('#footerVersion').textContent(), 'v'+require('../app.config.json').version);
         assert.equal(await page.locator('footer a').getAttribute('href'),'https://github.com/ttomohisa/htmlapps-engineering-calculator');
         if (width > 680) {
           await page.locator('#quickInput').fill('2+3*4');
           assert.equal(await page.locator('#quickResult').innerText(),'14',label+': quick calculator still works');
         }
-        assert.equal(await page.locator('footer').isVisible(),width > 680,'Existing footer behavior preserved.');
+        assert.equal(await page.locator('footer').isVisible(),page.viewportSize().width > 820,'Existing footer behavior preserved.');
         if([1360,320].includes(width)) await page.screenshot({path:path.join(evidence,label+'.png')});
         await auditHeader(page, label);
         await page.locator('#helpButton').click();
@@ -145,7 +145,7 @@ async function main() {
         assert.ok(language === 'ja' ? instructions.length < 280 : instructions.split(' ').length < 115, label + ': concise help');
         if ([1360, 320, 390].includes(width)) await page.screenshot({path:path.join(evidence,'help-'+label+'.png')});
 
-        const info=page.locator('#helpBody > details#buildInfoDetails:last-child');
+        const info=page.locator('#helpDialog [data-bk-about]:last-child');
         const summary=info.locator(':scope > summary');
         assert.equal(await summary.innerText(),language==='ja'?'アプリ情報':'About this app');
         assert.equal(await info.getAttribute('open'),null);
@@ -153,8 +153,8 @@ async function main() {
         await summary.scrollIntoViewIfNeeded();
         await summary.press('Enter');
         assert.equal(await page.locator('#helpDialog').isVisible(),true,label+': keyboard disclosure keeps Help open');
-        assert.equal(await info.locator('#buildVersion').innerText(),require('../app.config.json').version);
-        assert.match(await info.locator('#builtAt').innerText(),/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/);
+        assert.equal(await info.locator('[data-bk-info]').getAttribute('data-version'),require('../app.config.json').version);
+        assert.match(await info.locator('[data-bk-info]').getAttribute('data-built'),/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/);
         assert.match(await info.locator('.about-list').innerText(),/MIT License/);
         await info.locator('.license-details summary').click();
         assert.match(await info.locator('.license-text').innerText(),/Copyright \(c\) 2026 ttomohisa/);

@@ -17,7 +17,7 @@ test('native modal state locks both document scroll containers', () => {
 });
 
 test('Japanese and English Help exclude modal implementation prose', () => {
-  const help = html.match(/function renderHelp\(\)\{([\s\S]*?)\n  function buildInfoHtml/)[1];
+  const help = html.match(/function renderHelp\(\)\{([\s\S]*?)\n  function renderSettings/)[1];
   assert.doesNotMatch(help, /ダイアログを開いている間は背景のスクロールを止め/);
   assert.doesNotMatch(help, /While a dialog is open, background scrolling is locked/);
 });
@@ -44,8 +44,8 @@ test('version is outside the header and Help metadata is an expandable section',
   const header=html.match(/<header[\s\S]*?<\/header>/)[0];
   assert.doesNotMatch(header,/versionBadge|version-badge/);
   assert.match(html,/<h1 class="sr-only">Engineering Calculator<\/h1>/);
-  assert.match(html,/<details class="about-app" id="buildInfoDetails">/);
-  assert.match(html,/<details class="license-details">/);
-  assert.match(html,/<footer>[\s\S]*?id="footerVersion"[\s\S]*?MIT License[\s\S]*?href="https:\/\/github\.com\/ttomohisa\/htmlapps-engineering-calculator"/);
+  assert.match(html,/<details class="build-details" data-bk-about>/);
+  assert.match(html,/<details class="license-details" data-bk-license>/);
+  assert.match(html,/<footer data-bk-footer>[\s\S]*?id="footerVersion"[\s\S]*?MIT License[\s\S]*?href="https:\/\/github\.com\/ttomohisa\/htmlapps-engineering-calculator"/);
   assert.match(css,/@media\(max-width:680px\)\{\.page-intro \.local-badge\{display:none\}/);
 });
