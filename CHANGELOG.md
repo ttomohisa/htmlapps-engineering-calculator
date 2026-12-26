@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 - 2026-12-26
+
+- Update the accessible names for both search fields and the quick calculator when switching languages.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
