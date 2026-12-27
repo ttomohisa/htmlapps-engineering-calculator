@@ -3,7 +3,7 @@
 ## 1. Product identity
 
 - **Name:** Engineering Calculator
-- **Version:** 1.0.7
+- **Version:** 1.0.8
 - **Purpose:** Mechanical design and manufacturing calculations that are too small to justify opening a spreadsheet, gathered into one fast local browser workbench.
 - **Primary users:** Mechanical designers, manufacturing engineers, technicians, students, researchers, and anyone doing quick engineering checks.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -152,3 +152,7 @@ v1.0.0 is the first public release. It consolidates the staged pre-release devel
 ## v1.0.7 — Interaction requirements
 
 Update the accessible names for both search fields and the quick calculator when switching languages.
+
+## v1.0.8 — Interaction requirements
+
+If the browser cannot save calculator inputs or favorites, a warning stays visible. Retry saves the latest values for just the entries that failed.

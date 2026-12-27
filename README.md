@@ -180,3 +180,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.0.7
 
 Update the accessible names for both search fields and the quick calculator when switching languages.
+
+## v1.0.8
+
+If the browser cannot save calculator inputs or favorites, a warning stays visible. Retry saves the latest values for just the entries that failed.
