@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8 - 2026-12-28
+
+- If the browser cannot save calculator inputs or favorites, a warning stays visible. Retry saves the latest values for just the entries that failed.
+
 ## 1.0.7 - 2026-12-26
 
 - Update the accessible names for both search fields and the quick calculator when switching languages.
