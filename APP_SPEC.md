@@ -3,7 +3,7 @@
 ## 1. Product identity
 
 - **Name:** Engineering Calculator
-- **Version:** 1.0.8
+- **Version:** 1.0.9
 - **Purpose:** Mechanical design and manufacturing calculations that are too small to justify opening a spreadsheet, gathered into one fast local browser workbench.
 - **Primary users:** Mechanical designers, manufacturing engineers, technicians, students, researchers, and anyone doing quick engineering checks.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -156,3 +156,7 @@ Update the accessible names for both search fields and the quick calculator when
 ## v1.0.8 — Interaction requirements
 
 If the browser cannot save calculator inputs or favorites, a warning stays visible. Retry saves the latest values for just the entries that failed.
+
+## v1.0.9 — Interaction requirements
+
+Favorites and inputs for different calculators keep changes made in other tabs. Conflicting edits to the same calculator stay in the tab, with a reminder to save a note before reloading.

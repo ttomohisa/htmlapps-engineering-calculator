@@ -184,3 +184,7 @@ Update the accessible names for both search fields and the quick calculator when
 ## v1.0.8
 
 If the browser cannot save calculator inputs or favorites, a warning stays visible. Retry saves the latest values for just the entries that failed.
+
+## v1.0.9
+
+Favorites and inputs for different calculators keep changes made in other tabs. Conflicting edits to the same calculator stay in the tab, with a reminder to save a note before reloading.

@@ -52,3 +52,28 @@ test('output-unit overflow cannot expose a placeholder as a valid copyable resul
 test('initialization fills only absent sweep bounds and preserves a partial saved blank', () => {
   const h=harness(); const calc=h.app.byId('convert-temperature'),state=h.app.defaultState(calc); state.meta.sweep={start:'',rangePreset:'custom'}; h.app.persistState(calc,state); h.open(calc.id); assert.equal(h.node('#sweepStart').value,''); assert.equal(h.node('#sweepEnd').value,'24'); assert.equal(h.node('#sweepCsvButton'),null);
 });
+
+test('tabs preserve independent inputs and block conflicting drafts even after retry', () => {
+  const storage = new Map();
+  const first = harness(storage);
+  const second = harness(storage);
+  const save = (h,id,value) => {
+    const calc = h.app.byId(id);
+    const state = h.app.stateFor(calc);
+    state.values[Object.keys(state.values)[0]] = value;
+    h.app.persistState(calc,state);
+  };
+  const read = id => Object.values(JSON.parse(storage.get('engineering-calculator:states'))[id].values)[0];
+  save(first,'circle','41');
+  save(second,'cylinder','73');
+  assert.equal(read('circle'),'41');
+  assert.equal(read('cylinder'),'73');
+  const stale = harness(storage,'en',{shell:true});
+  save(first,'circle','42');
+  save(stale,'circle','99');
+  save(stale,'circle','98');
+  assert.equal(read('circle'),'42');
+  assert.equal(read('cylinder'),'73');
+  assert.equal(stale.node('#localSaveWarning').hidden,false);
+  assert.match(stale.node('#localSaveMessage').textContent,/another tab/);
+});
